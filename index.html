@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UmbralData</title>
+  <link rel="icon" type="image/png" href="img/faviicon.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'TT Fors', sans-serif;
+      color: #fff;
+      background-color: #2b2a63;
+      overflow-x: hidden; /* Oculta la barra de desplazamiento horizontal */
+    }
+
+    header {
+      background-color: #2b2a63;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    header nav a:hover {
+      color: #00C2A8;
+    }
+
+    section {
+      padding: 100px 2rem 60px;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: #2b2a63;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .hero-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      padding: 2rem;
+      
+    }
+
+   .hero-img {
+  width: 600px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  position: relative;
+  left: -140px; /* Esto mueve la imagen a la izquierda */
+}
+.hero-texto {
+  max-width: 500px;
+  color: white;
+  text-align: left;
+  padding-left: 60px;
+  position: relative; /* NECESARIO para posicionar la imagen encima */
+  z-index: 2; /* El texto irá por encima del arco */
+}
+
+.hero-texto p {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+    
+
+    .cta-button {
+      background-color: #00C2A8;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: #00C2A8;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #2a2a2a;
+      border: 1px solid #00C2A8;
+      padding: 1.5rem;
+      border-radius: 8px;
+      width: 250px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #00C2A8;
+      margin-bottom: 0.5rem;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border-radius: 5px;
+      border: none;
+      font-family: inherit;
+    }
+
+    .boton-contacto {
+  background-color: #00C2A8;
+  color: white !important;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.boton-contacto:hover {
+  background-color: #00a18e;
+}
+
+    footer {
+      background-color: #24245A;
+      text-align: center;
+      padding: 1rem;
+    }
+
+ .buscador-mejorado {
+  display: flex;
+  align-items: center;
+  background-color: #edeeef;
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  gap: 0.6rem;
+  height: 40px;
+  width: 260px;
+  overflow: hidden;
+}
+
+.buscador-mejorado input {
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  font-family: inherit;
+  width: 100%;
+  color: #121212;
+  background: transparent;
+}
+
+.logo-dentro {
+  height: 20px;
+  width: 20px;
+  object-fit: contain;
+}
+
+.icono-lupa {
+  font-size: 18px;
+  color: #2b2a63;
+  cursor: pointer;
+}
+
+.hero-texto h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: normal; /* Esto quita la negrita */
+  position: relative;
+  padding-left: 38px; /* Desplaza el texto a la derecha */
+  z-index: 2; /* Asegura que el texto esté sobre la imagen */
+}
+
+ .decoracion-encima {
+  position: absolute;
+  top: -260px;
+  left: -130px;
+  max-width: 100vw; /* Nunca más ancho que la pantalla */
+  width: 180%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.hero-texto h1 {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.services {
+  background-color:#2b2a63;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 2rem 60px;
+}
+
+.servicios-contenido {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.servicios-izquierda {
+  position: relative;
+  width: 300px;
+  height: auto;
+}
+
+.arco-verde {
+  position: absolute;
+  top: -290px;
+  left: -230px;
+  max-width: 100vw; /* Nunca más ancho que la pantalla */
+  width: 240%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.texto-dentro-arco {
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 3.4rem; /* Más grande que antes */
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase; /* Convierte todo a mayúsculas */
+  width: 100%;
+}
+
+.servicios-derecha {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+.servicio-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.servicio-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servicio-img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+.servicios-derecha {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* compactos */
+  gap: 2rem;
+  justify-content: flex-end; /* alinea a la derecha */
+  width: 100%;
+}
+
+.servicio-bloque {
+  background-color: #2b2a63;
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  width: fit-content; /* solo tan ancho como el contenido */
+}
+
+.servicio-bloque:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.servicio-icono {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.servicio-texto {
+   font-size: 1.2rem;
+  line-height: 1.3;
+  max-width: 140px;
+}
+
+.enfoque-seccion {
+  background-image: url('img/FONDO.png');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 2rem 60px;
+  text-align: center;
+  position: relative;
+}
+
+.enfoque-titulo {
+  font-size: 2.5rem;
+  color: white;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+  margin-bottom: 3rem;
+}
+
+.enfoque-opciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.enfoque-opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #2b2a63;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid #00C2A8;
+  width: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.enfoque-opcion img {
+  width: 140px;
+  height: 140px;
+  border-radius: 10%;
+  margin-top: 1rem;  
+  margin-bottom: 0.8rem;
+}
+
+.enfoque-opcion:hover,
+.enfoque-opcion.activa {
+  background-color: #00C2A8;
+  transform: scale(1.05);
+}
+
+.enfoque-opcion span {
+  font-weight: normal;
+  color: white;
+  text-align: center;
+}
+
+.enfoque-descripcion {
+  margin-top: 2rem;
+  background-color: #2b2a63;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1.6;
+   box-shadow: 
+    0 10px 60px rgba(0, 0, 0, 0.7),   /* sombra profunda */
+    0 0 20px rgba(43, 42, 99, 0.8);   /* brillo del mismo color */
+  animation: fadeInUp 0.5s ease;
+  display: none;
+}
+
+
+.enfoque-descripcion.mostrar {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .enfoque-opciones {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.enfoque-opcion.pulsar {
+  transform: scale(0.94);
+  box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+
+.nosotros-seccion {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 100px 2rem;
+  color: white;
+}
+
+.video-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.capa-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 42, 99, 0.9); /* capa azul oscuro */
+  z-index: 1;
+}
+
+.contenido-nosotros {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 3rem;
+}
+
+.texto-nosotros, .valores-nosotros {
+  flex: 1 1 400px;
+}
+
+.texto-nosotros h3,
+.valores-nosotros h3 {
+  font-size: 1.8rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.texto-nosotros p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.valores-nosotros ul {
+  list-style: none;
+  padding: 0;
+}
+
+.valores-nosotros li {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.valores-nosotros i {
+  color: #00C2A8;
+  font-size: 1.4rem;
+}
+
+/* Animaciones de entrada */
+.animado {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: aparecer 1s ease forwards;
+}
+
+.delay {
+  animation-delay: 0.6s;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .contenido-nosotros {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.nosotros-seccion {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 100px 2rem;
+  color: white;
+}
+
+.video-fondo {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.capa-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(43, 42, 99, 0.92);
+  z-index: 1;
+}
+
+.contenido-nosotros {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 60px;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.lado-izquierdo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1 1 55%;
+}
+
+.lado-derecho {
+  flex: 1 1 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.bloque-texto {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(4px);
+  border-left: 4px solid #8c52ff; /* línea lateral si lo deseas */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+
+.bloque-texto p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #f0f0f0;
+}
+
+.valores-titulo {
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.valores-lista {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  justify-content: flex-start;
+  margin-top: 3rem;
+}
+
+.valores-lista li {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.valores-lista li:hover {
+  transform: translateX(8px);
+  color: #00C2A8;
+}
+
+.icono-valor {
+  font-size: 1.6rem;
+  color: #00C2A8;
+}
+
+/* Scroll animation */
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-anim.aparecer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .contenido-nosotros {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lado-derecho {
+    align-items: center;
+  }
+}
+
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.scroll-anim.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.titulo-subrayado {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #8c52ff;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+.bloque-texto {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(4px);
+  border-left: 4px solid #8c52ff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bloque-texto::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg at 50% 50%, #00C2A8, #8c52ff, #00C2A8);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bloque-texto:hover::before {
+  opacity: 0.2;
+}
+
+.bloque-texto:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(0, 194, 168, 0.4), 0 0 10px rgba(140, 82, 255, 0.3);
+  border-left: 4px solid #00C2A8;
+}
+
+.contacto-seccion {
+  position: relative;
+  padding: 100px 2rem 60px;
+  color: white;
+  overflow: hidden;
+}
+
+.contacto-video-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.contacto-capa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 42, 99, 0.85);
+  z-index: 2;
+}
+
+.contacto-contenido {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.contacto-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contacto-titulo {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 10px black;
+}
+
+.contacto-texto {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.contacto-dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.contacto-dato i {
+  font-size: 1.4rem;
+  color: #00C2A8;
+  margin-top: 0.2rem;
+}
+
+.contacto-dato a {
+  color: white;
+  text-decoration: underline;
+}
+
+.contacto-formulario {
+  flex: 1;
+  min-width: 320px;
+  background-color: rgba(0,0,0,0.25);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+.form-titulo {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+input, textarea {
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: #00C2A8;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #00C2A8;
+}
+
+@media (max-width: 900px) {
+  .contacto-contenido {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contacto-info, .contacto-formulario {
+    width: 100%;
+  }
+
+  .contacto-formulario {
+    margin-top: 2rem;
+  }
+}
+
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-anim.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button[type="submit"] {
+  background-color: #00C2A8;
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 194, 168, 0.4);
+}
+
+/* Hover: más elevado y brillante */
+button[type="submit"]:hover {
+  background-color: #00e1c0;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 194, 168, 0.5);
+}
+
+/* Presionado: compresión suave */
+button[type="submit"]:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 8px rgba(0, 194, 168, 0.3);
+}
+
+.seccion-promocional {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+}
+
+.video-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.3) saturate(1.2) contrast(1.1);
+}
+
+.promocional-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 3rem 2rem;
+  background-color: rgba(43, 42, 99, 0.8); /* mismo tono con opacidad */
+  border-radius: 20px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 1s ease-out;
+}
+
+.promo-titulo {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  color: #00C2A8;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.promo-texto {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.promo-subtexto {
+  font-size: 1.1rem;
+  color: #dddddd;
+  margin-bottom: 2rem;
+}
+
+.boton-cta {
+  background-color: #00C2A8;
+  color: white;
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.boton-cta:hover {
+  background-color: #00e1c0;
+  transform: translateY(-3px);
+}
+
+.boton-cta:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 768px) {
+  .promo-titulo {
+    font-size: 1.8rem;
+  }
+
+  .promo-texto, .promo-subtexto {
+    font-size: 1rem;
+  }
+}
+.efecto-hover-profesional {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.efecto-hover-profesional:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(0, 194, 168, 0.5), 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.overlay-color {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2b2a63;
+  opacity: 0.85; /* Puedes ajustar entre 0.5 y 0.9 según qué tanto quieras opacar el video */
+  z-index: 1;
+}
+
+/* =============================
+   CSS: Estilo Mobile "Inicio"
+   ============================= */
+
+@media (max-width: 768px) {
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #2b2a63;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 1rem;
+  }
+
+.header-flex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+
+.buscador-mejorado {
+  display: flex;
+  align-items: center;
+  background: #efefef;
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+  flex: 1;
+  height: 40px;
+  max-width: 100%;
+}
+
+
+.buscador-mejorado input {
+  border: none;
+  outline: none;
+  padding: 0.3rem;
+  font-size: 0.9rem;
+  color: #2b2a63;
+  flex: 1;
+  min-width: 0;
+}
+
+.icono-lupa {
+  font-size: 1rem;
+  color: #2b2a63;
+}
+
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  
+  
+
+/* Botón contacto */
+.boton-contacto {
+  background: #00d7a9;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Menú hamburguesa */
+.menu-hamburguesa {
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  margin-left: 0;
+}
+
+  /* HERO */
+  .hero {
+    padding-top: 140px;
+    background-color: #2b2a63;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-img {
+
+    width: 1000px;
+    top: -30px;
+    left: 0px;
+    height: auto;
+    margin: 0 auto 1rem;
+  }
+
+  .decoracion-encima {
+    position: absolute;
+    top: -60px;
+    left: -100px;
+    width: 175%;
+    max-width: none;
+    height: auto;
+    margin-top: 2rem;
+  }
+
+.hero-texto h1 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: normal; /* Esto quita la negrita */
+  position: relative;
+  top: 150px;
+  left: -50px;
+
+}
+
+ /* Menú visible fijo solo en inicio */
+  body[data-pagina="inicio"] .menu-desplegable {
+    display: flex !important;
+    flex-direction: column;
+    background-color: #2b2a63;
+    width: 100%;
+    padding: 1rem;
+    gap: 0.7rem;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    z-index: 2000;
+    border-top: 1px solid #444;
+  }
+
+  body[data-pagina="inicio"] .menu-desplegable a {
+    color: #00d7a9;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid #444;
+    padding-bottom: 0.5rem;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  nav a {
+    display: none !important;
+  }
+}
+
+/* =============================
+   Extra: Mostrar menú hamburguesa
+   ============================= */
+
+.menu-hamburguesa {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-hamburguesa {
+    display: inline-block;
+  }
+}
+
+/* ==========================
+   MENÚ DESPLEGABLE OVERLAY
+   ========================== */
+.menu-desplegable-overlay {
+  display: none;
+  flex-direction: column;
+  background-color: #2b2a63;
+  width: 100%;
+  padding: 1rem;
+  gap: 0.7rem;
+  animation: fadeIn 0.3s ease-in-out;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  z-index: 2000;
+}
+
+.menu-desplegable-overlay a {
+  color: #00d7a9;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ /* SERVICES */
+
+
+ @media (max-width: 768px) {
+  .services {
+    flex-direction: column;
+    padding: 80px 1rem 40px;
+  }
+
+  .servicios-contenido {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+ .servicios-izquierda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.arco-verde {
+  display: none;
+}
+
+.texto-dentro-arco {
+  position: static;
+  transform: none;
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+  .servicios-derecha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .servicio-bloque {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .servicio-icono {
+    width: 100px;
+    height: 100px;
+  }
+
+  .servicio-texto {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+ }
+
+/* =============================
+   Extra: Mostrar menú hamburguesa
+   ============================= */
+
+.menu-hamburguesa {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-hamburguesa {
+    display: inline-block;
+  }
+}
+
+/* Contenedor del menú desplegable */
+.menu-desplegable {
+  display: none;
+  flex-direction: column;
+  background-color: #2b2a63;
+  width: 100%;
+  padding: 1rem;
+  border-top: 1px solid #444;
+  gap: 0.7rem;
+  animation: fadeIn 0.3s ease-in-out;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  z-index: 2000;
+}
+
+.menu-desplegable a {
+  color: #00d7a9;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sección enfoque responsiva */
+
+@media (max-width: 768px) {
+.enfoque-seccion {
+  padding: 60px 1rem 100px; /* más espacio inferior para la descripción */
+  background-image: url('img/FONDO.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+
+.enfoque-titulo {
+  font-size: 1.7rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: white;
+}
+
+.enfoque-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1rem;
+  justify-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.enfoque-opcion {
+  width: 100%;
+  max-width: 160px;
+  padding: 0.8rem;
+}
+
+.enfoque-opcion img {
+  width: 100px;
+  height: 100px;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.enfoque-opcion span {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+/* Descripción (espacio debajo de las tarjetas) */
+.enfoque-descripcion {
+  margin-top: 2rem;
+  padding: 1.2rem 1rem;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+}
+/* mensaje formulario */
+.mensaje-exito {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  color: #00ff95;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.mensaje-exito.mostrar {
+  display: block;
+  opacity: 1;
+}
+
+
+
+  </style>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17383550447"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17383550447');
+</script>
+
+</head>
+<body>
+  <body data-pagina="inicio">
+<header>
+<div class="buscador-mejorado">
+  <img src="img/logo_chic.png" alt="Logo" class="logo-dentro">
+  <input type="text" placeholder="Buscar...">
+  <i class="bi bi-search icono-lupa"></i>
+</div>
+</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Enfoque</a>
+      <a href="#nosotros">Sobre nosotros</a>
+      <a href="#casos">Clientes</a>
+      <a href="#contacto" class="boton-contacto">Contacto</a>
+      <i class="bi bi-list menu-hamburguesa"></i>
+    </nav>
+ <div class="menu-desplegable-overlay" id="menuDesplegable">
+  <a href="#inicio">Inicio</a>
+  <a href="#servicios">Servicios</a>
+ <a href="#metodo">Enfoque</a>
+  <a href="#nosotros">Sobre nosotros</a>
+  <a href="#casos">Clientes</a>
+</div>
+</div>
+
+  </header>
+
+ <section id="inicio" class="hero">
+    <div class="hero-contenido">
+      <img src="img/logo.png" alt="Ilustración" class="hero-img">
+     <div class="hero-texto">
+      <h1>Transformamos tu <br> información en decisiones</h1>
+      <img src="img/arco.png" alt="Decoración" class="decoracion-encima">
+    </div>
+  </div>
+  </section>
+
+ <section id="servicios" class="services">
+  <div class="servicios-contenido">
+    <div class="servicios-izquierda">
+      <img src="img/verdeee.png" alt="Decoración arco verde" class="arco-verde">
+      <div class="texto-dentro-arco">¿Qué hacemos por ti?</div>
+    </div>
+    <div class="servicios-derecha">
+  <div class="servicio-bloque">
+    <img src="img/1.png" alt="Análisis de Datos" class="servicio-icono">
+    <div class="servicio-texto">Análisis de Datos<br>Empresariales</div>
+  </div>
+  <div class="servicio-bloque">
+    <img src="img/3.png" alt="Modelos Estadísticos" class="servicio-icono">
+    <div class="servicio-texto">Modelos estadísticos<br>Avanzados</div>
+  </div>
+  <div class="servicio-bloque">
+    <img src="img/2.png" alt="Estrategia de Datos" class="servicio-icono">
+    <div class="servicio-texto"><em>Asesoría en Estrategia<br>de Datos</em></div>
+  </div>
+  <div class="servicio-bloque">
+    <img src="img/4.png" alt="Gestión de Información" class="servicio-icono">
+    <div class="servicio-texto">Consultores en Gestión<br>de Información</div>
+  </div>
+</div>
+ </section>
+
+
+<section id="metodo" class="enfoque-seccion">
+  <h2 class="enfoque-titulo">¿CÓMO LO HACEMOS?</h2>
+  <div class="enfoque-opciones">
+    <div class="enfoque-opcion" onclick="mostrarDescripcion(0, this)">
+      <img src="img/icono1.png" alt="Diagnóstico">
+      <span>Diagnóstico inicial</span>
+    </div>
+    <div class="enfoque-opcion" onclick="mostrarDescripcion(1, this)">
+      <img src="img/icono2.png" alt="Extracción">
+      <span>Extracción y limpieza de datos</span>
+    </div>
+    <div class="enfoque-opcion" onclick="mostrarDescripcion(2, this)">
+      <img src="img/icono3.png" alt="Análisis">
+      <span>Análisis y visualización</span>
+    </div>
+    <div class="enfoque-opcion" onclick="mostrarDescripcion(3, this)">
+      <img src="img/icono4.png" alt="Capacitación">
+      <span>Capacitación y seguimiento</span>
+    </div>
+  </div>
+  <div class="enfoque-descripcion" id="descripcion-enfoque"></div>
+</section>
+
+
+<section id="nosotros" class="nosotros-seccion">
+  <!-- Fondo en video -->
+  <video autoplay muted loop playsinline class="video-fondo">
+    <source src="videos/video_fondo.mp4" type="video/mp4">
+  </video>
+  <div class="capa-overlay"></div>
+
+  <div class="contenido-nosotros">
+    <!-- Misión y Visión -->
+    <div class="lado-izquierdo">
+      <div class="bloque-texto">
+  <h3 class="titulo-subrayado"><i class="bi bi-compass"></i> Nuestra Misión</h3>
+        <p>
+          Ayudamos a las empresas a comprender y aprovechar el valor oculto de sus datos mediante soluciones en la nube, garantizando información limpia, precisa y útil para mejorar su toma de decisiones y alcanzar mejores resultados con confianza y tranquilidad.
+        </p>
+      </div>
+
+      <div class="bloque-texto">
+  <h3 class="titulo-subrayado"><i class="bi bi-compass"></i> Nuestra Visión</h3>
+        <p>
+          Ser una empresa referente en ingeniería de datos en la nube para empresas en Latinoamérica, reconocida por nuestra responsabilidad, cercanía y capacidad para transformar datos complejos en oportunidades reales de crecimiento.
+        </p>
+      </div>
+    </div>
+
+    <!-- Valores -->
+    <div class="lado-derecho scroll-anim">
+      <h3 class="valores-titulo">Valores que nos definen</h3>
+      <ul class="valores-lista">
+        <li><i class="bi bi-shield-check icono-valor"></i> Confianza</li>
+        <li><i class="bi bi-person-check icono-valor"></i> Responsabilidad</li>
+        <li><i class="bi bi-people icono-valor"></i> Cercanía</li>
+        <li><i class="bi bi-lightbulb icono-valor"></i> Claridad</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="casos" class="seccion-promocional scroll-anim">
+  <video autoplay muted loop playsinline class="video-fondo">
+    <source src="videos/foonde.mp4" type="video/mp4" />
+    Tu navegador no soporta video HTML5.
+  </video>
+  
+  <!-- CAPA DE COLOR -->
+  <div class="overlay-color"></div>
+
+  <!-- CUADRO PROMOCIONAL CON EFECTO -->
+  <div class="promocional-overlay efecto-hover-profesional scroll-anim">
+    <h2 class="promo-titulo">Queremos que seas parte del cambio</h2>
+    <p class="promo-texto">
+      Sé uno de nuestros primeros 10 clientes y obtén un <strong>15% de descuento</strong> en tu primer proyecto de análisis de datos.
+    </p>
+    <p class="promo-subtexto">Agenda tu reunión hoy mismo y transforma tus datos en decisiones reales.</p>
+    <a href="#contacto" class="boton-cta">Agenda tu reunión</a>
+  </div>
+</section>
+
+
+
+
+ <section id="contacto" class="contacto-seccion scroll-anim">
+  <video autoplay muted loop playsinline class="contacto-video-fondo">
+    <source src="videos/data.mp4" type="video/mp4">
+    Tu navegador no soporta videos HTML5.
+  </video>
+  <div class="contacto-capa"></div>
+
+  <div class="contacto-contenido">
+    <div class="contacto-info">
+      <h2 class="contacto-titulo">¡Cuéntanos más!</h2>
+      <p class="contacto-texto">Queremos ayudarte. Cuéntanos qué obstáculo enfrentas y cómo podemos apoyarte desde nuestro conocimiento tecnológico.</p>
+      <div class="contacto-dato">
+      </div>
+    </div>
+
+ <div class="contacto-formulario">
+  <h3 class="form-titulo">Formulario de contacto</h3>
+
+  <form id="formulario-contacto" action="https://formsubmit.co/contactosumbraldata@gmail.com" method="POST">
+    <input type="text" name="nombre" placeholder="Nombre completo" required />
+    <input type="email" name="correo" placeholder="Correo electrónico" required />
+    <input type="tel" name="telefono" placeholder="Teléfono" required pattern="[0-9]+" />
+    <input type="text" name="pais" placeholder="País" required />
+    <input type="text" name="empresa" placeholder="Empresa" />
+    <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_url" value="https://umbraldata.cl/" />
+
+    <div class="g-recaptcha" data-sitekey="6LfF-I4rAAAAAKzBJbm5fzrvaVCRAgt6aFuQ9nuP"></div>
+
+    <button type="submit">Enviar mensaje</button>
+
+    <div id="mensaje-exito" class="mensaje-exito">
+      ¡Gracias por contactarnos! Te responderemos pronto.
+    </div>
+  </form>
+</div>
+
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 UmbralData. Todos los derechos reservados.</p>
+  </footer>
+
+<!-- Este debe ir primero, idealmente antes de tu script principal -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.querySelector("body");
+    const esInicio = body.getAttribute("data-pagina") === "inicio";
+    const header = document.querySelector("header");
+    const buscador = document.querySelector(".buscador-mejorado");
+    const contacto = document.querySelector(".boton-contacto");
+    const hamburguesa = document.querySelector(".menu-hamburguesa");
+
+    if (window.innerWidth <= 768) {
+      if (header && buscador && contacto && hamburguesa) {
+        const contenedor = document.createElement("div");
+        contenedor.className = "header-flex-row";
+        contenedor.appendChild(buscador);
+        contenedor.appendChild(contacto);
+        contenedor.appendChild(hamburguesa);
+        header.insertBefore(contenedor, header.firstChild);
+      }
+
+      const menu = document.createElement("div");
+      menu.className = "menu-desplegable-overlay";
+
+      const secciones = [
+        { texto: "Inicio", enlace: "#inicio" },
+        { texto: "Servicios", enlace: "#servicios" },
+        { texto: "Enfoque", enlace: "#metodo" },
+        { texto: "Sobre nosotros", enlace: "#nosotros" },
+        { texto: "Clientes", enlace: "#casos" },
+      ];
+
+      secciones.forEach(({ texto, enlace }) => {
+        const a = document.createElement("a");
+        a.textContent = texto;
+        a.href = enlace;
+        menu.appendChild(a);
+      });
+
+      document.body.appendChild(menu);
+
+      let visible = esInicio;
+      menu.style.display = visible ? "flex" : "none";
+
+      hamburguesa.addEventListener("click", () => {
+        visible = !visible;
+        menu.style.display = visible ? "flex" : "none";
+      });
+
+      menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          if (!esInicio) {
+            menu.style.display = "none";
+            visible = false;
+          }
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        const scrollY = window.scrollY;
+        if (scrollY > window.innerHeight * 0.5) {
+          header.style.display = 'none';
+          if (menu && esInicio) menu.style.display = 'none';
+        } else {
+          header.style.display = 'flex';
+          if (menu && esInicio) menu.style.display = 'flex';
+        }
+
+        if (!esInicio && menu) {
+          menu.style.display = 'none';
+          visible = false;
+        }
+      });
+    }
+
+    // =============================
+    // SECCIÓN ENFOQUE
+    // =============================
+    const descripciones = [
+      "Identificamos necesidades y brechas mediante reuniones y revisión de procesos, para establecer un punto de partida sólido y enfocado.",
+      "Recopilamos, estructuramos y limpiamos tus datos, asegurando su calidad para facilitar análisis certeros y confiables.",
+      "Generamos insights y KPIs claves a través de herramientas de visualización intuitivas que facilitan la toma de decisiones informadas a nivel gerencial.",
+      "Te acompañamos, enseñamos y damos soporte continuo para asegurar autonomía y sostenibilidad del análisis en el tiempo."
+    ];
+
+    const descripcionContenedor = document.getElementById('descripcion-enfoque');
+    let activo = null;
+
+    function mostrarDescripcion(index, elemento) {
+      if (activo === index) {
+        descripcionContenedor.classList.remove('mostrar');
+        document.querySelectorAll('.enfoque-opcion').forEach(btn => btn.classList.remove('activa'));
+        activo = null;
+        return;
+      }
+      descripcionContenedor.textContent = descripciones[index];
+      descripcionContenedor.classList.add('mostrar');
+      document.querySelectorAll('.enfoque-opcion').forEach(btn => btn.classList.remove('activa'));
+      elemento.classList.add('activa');
+      activo = index;
+    }
+
+    document.addEventListener('click', function (e) {
+      const dentro = e.target.closest('.enfoque-opcion') || e.target.id === 'descripcion-enfoque';
+      if (!dentro) {
+        descripcionContenedor.classList.remove('mostrar');
+        document.querySelectorAll('.enfoque-opcion').forEach(btn => btn.classList.remove('activa'));
+        activo = null;
+      }
+    });
+
+    document.querySelectorAll('.enfoque-opcion').forEach(boton => {
+      boton.addEventListener('mousedown', () => {
+        boton.classList.add('pulsar');
+      });
+      boton.addEventListener('mouseup', () => {
+        setTimeout(() => {
+          boton.classList.remove('pulsar');
+        }, 100);
+      });
+      boton.addEventListener('mouseleave', () => {
+        boton.classList.remove('pulsar');
+      });
+    });
+
+    const elementosAnimados = document.querySelectorAll('.scroll-anim');
+    const mostrarScroll = () => {
+      const trigger = window.innerHeight * 0.8;
+      elementosAnimados.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) {
+          el.classList.add('mostrar');
+        } else {
+          el.classList.remove('mostrar');
+        }
+      });
+    };
+    window.addEventListener('scroll', mostrarScroll);
+    window.addEventListener('load', mostrarScroll);
+
+    // =============================
+    // FORMULARIO + CAPTCHA
+    // =============================
+    const formulario = document.getElementById('formulario-contacto');
+    const mensajeExito = document.getElementById('mensaje-exito');
+
+    formulario.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const captcha = grecaptcha.getResponse();
+      if (!captcha) {
+        alert("Por favor, completa el reCAPTCHA antes de enviar.");
+        return;
+      }
+
+      if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        return;
+      }
+
+      const datos = new FormData(formulario);
+
+      fetch("https://formsubmit.co/ajax/contactosumbraldata@gmail.com", {
+    method: 'POST',
+    body: datos,
+    headers: { 'Accept': 'application/json' }
+  })
+  
+  .then(response => {
+  if (response.ok) {
+    // ✅ Aquí se envía la conversión a Google Ads
+    gtag('event', 'conversion', {
+      'send_to': 'AW-17383550447/blhVCKHnhoEbEO_bj-FA'
+    });
+
+    formulario.reset();
+    grecaptcha.reset();
+    mensajeExito.classList.add('mostrar');
+    setTimeout(() => {
+      mensajeExito.classList.remove('mostrar');
+    }, 5000);
+  } else {
+    alert('Ocurrió un error al enviar el mensaje. Intenta más tarde.');
+  }
+})
+
+      .catch(error => {
+      console.error('Error:', error);
+      alert('Error al enviar. Verifica tu conexión.');
+    });
+    });
+
+    document.querySelector('input[name="telefono"]').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, ''); // Solo números
+    });
+  });
+
+
+</script>
+
+
+
+</body>
+</html> 
